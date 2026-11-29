@@ -5,6 +5,11 @@ const LLMS_DISCOVERY_HEADER = {
   value: '<https://www.musicpod.app/llms.txt>; rel="describedby"; type="text/markdown"',
 };
 
+const LOCALE_VARY_HEADER = {
+  key: "Vary",
+  value: "Accept-Language, Cookie",
+};
+
 const nextConfig: NextConfig = {
   async headers() {
     return [
@@ -19,7 +24,11 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/",
-        headers: [LLMS_DISCOVERY_HEADER],
+        headers: [LLMS_DISCOVERY_HEADER, LOCALE_VARY_HEADER],
+      },
+      {
+        source: "/:route(ipod-music|apple-music-ipod|offline-music-player|cover-flow|privacy)",
+        headers: [LOCALE_VARY_HEADER],
       },
       {
         source: "/:locale(en|zh-cn|zh-tw|ja|ko|es|fr|de|pt-br)",

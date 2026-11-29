@@ -6,6 +6,7 @@ import { privacyPolicyConfig } from "./privacy-config";
 import { getPrivacyDictionary } from "./privacy-dictionaries";
 import { capturePath } from "./product-captures";
 import { getProductCopy } from "./product-dictionaries";
+import { getSeoTopic, SEO_TOPIC_SLUGS, type SeoTopicSlug } from "./seo-topics";
 import {
   DEVELOPER_SCHEMA,
   GUIDE_PUBLISHED_ISO,
@@ -14,6 +15,7 @@ import {
   SITE_OG_IMAGE,
   SOFTWARE_SCHEMA_ID,
   SUPPORTED_AUDIO_FORMATS,
+  TOPIC_PUBLISHED_ISO,
   WEBSITE_SCHEMA_ID,
   siteUrl,
 } from "./site";
@@ -30,6 +32,7 @@ export function buildHomeStructuredData(locale: Locale) {
   const home = localePath(locale);
   const homeUrl = siteUrl(home);
   const guideUrl = siteUrl(localePath(locale, "/ipod-music"));
+  const topicUrls = SEO_TOPIC_SLUGS.map((slug) => siteUrl(localePath(locale, `/${slug}`)));
   const privacyUrl = siteUrl(localePath(locale, "/privacy"));
   const webpageId = `${homeUrl}#webpage`;
   const downloadHref = appStoreUrl(locale);
@@ -71,7 +74,7 @@ export function buildHomeStructuredData(locale: Locale) {
           "@type": "SpeakableSpecification",
           cssSelector: ["#hero-title", ".mp-intro", "#music-sources", "#faq"],
         },
-        relatedLink: [guideUrl, privacyUrl, siteUrl("/llms.txt")],
+        relatedLink: [guideUrl, ...topicUrls, privacyUrl, siteUrl("/llms.txt")],
       },
       {
         "@type": "SoftwareApplication",
@@ -186,7 +189,12 @@ export function buildGuideStructuredData(locale: Locale) {
           "@type": "SpeakableSpecification",
           cssSelector: ["#ipod-music-title", ".privacy-intro", ".privacy-section h2", ".guide-steps"],
         },
-        relatedLink: [homeUrl, siteUrl(localePath(locale, "/privacy")), siteUrl("/llms.txt")],
+        relatedLink: [
+          homeUrl,
+          ...SEO_TOPIC_SLUGS.map((slug) => siteUrl(localePath(locale, `/${slug}`))),
+          siteUrl(localePath(locale, "/privacy")),
+          siteUrl("/llms.txt"),
+        ],
         breadcrumb: {
           "@type": "BreadcrumbList",
           itemListElement: [
@@ -260,6 +268,112 @@ export function buildPrivacyStructuredData(locale: Locale) {
             { "@type": "ListItem", position: 2, name: messages.pageLabel, item: privacyUrl },
           ],
         },
+      },
+    ],
+  };
+}
+
+export function buildTopicStructuredData(locale: Locale, slug: SeoTopicSlug) {
+  const topic = getSeoTopic(locale, slug);
+  const guide = getIpodMusicDictionary(locale);
+  const home = localePath(locale);
+  const homeUrl = siteUrl(home);
+  const guideUrl = siteUrl(localePath(locale, "/ipod-music"));
+  const topicUrl = siteUrl(localePath(locale, `/${slug}`));
+  const webpageId = `${topicUrl}#webpage`;
+  const articleId = `${topicUrl}#article`;
+  const language = localeDetails[locale].htmlLang;
+
+  const howToNodes = topic.sections
+    .filter((section) => Boolean(section.steps?.length))
+    .map((section) => ({
+      "@type": "HowTo",
+      "@id": `${topicUrl}#howto-${section.id}`,
+      name: section.title,
+      description: section.paragraphs[0] ?? topic.meta.description,
+      inLanguage: language,
+      about: { "@id": SOFTWARE_SCHEMA_ID },
+      isPartOf: { "@id": webpageId },
+      url: `${topicUrl}#${section.id}`,
+      step: section.steps!.map((text, index) => ({
+        "@type": "HowToStep",
+        position: index + 1,
+        text,
+        url: `${topicUrl}#${section.id}`,
+      })),
+    }));
+
+  const relatedTopics = SEO_TOPIC_SLUGS
+    .filter((entry) => entry !== slug)
+    .map((entry) => siteUrl(localePath(locale, `/${entry}`)));
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      DEVELOPER_SCHEMA,
+      {
+        "@type": "WebPage",
+        "@id": webpageId,
+        name: topic.meta.title,
+        description: topic.meta.description,
+        url: topicUrl,
+        datePublished: TOPIC_PUBLISHED_ISO,
+        dateModified: SITE_CONTENT_UPDATED_ISO,
+        inLanguage: language,
+        author: { "@id": DEVELOPER_SCHEMA["@id"] },
+        publisher: { "@id": DEVELOPER_SCHEMA["@id"] },
+        isPartOf: { "@id": WEBSITE_SCHEMA_ID },
+        about: { "@id": SOFTWARE_SCHEMA_ID },
+        mainEntity: { "@id": articleId },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["#topic-title", ".privacy-intro", ".privacy-section h2", ".guide-steps", "#faq"],
+        },
+        relatedLink: [homeUrl, guideUrl, ...relatedTopics, siteUrl("/llms.txt")],
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: SITE_NAME, item: homeUrl },
+            { "@type": "ListItem", position: 2, name: guide.pageLabel, item: guideUrl },
+            { "@type": "ListItem", position: 3, name: topic.navLabel, item: topicUrl },
+          ],
+        },
+      },
+      {
+        "@type": "TechArticle",
+        "@id": articleId,
+        headline: topic.meta.title,
+        name: topic.h1,
+        description: topic.meta.description,
+        url: topicUrl,
+        image: siteUrl(SITE_OG_IMAGE),
+        datePublished: TOPIC_PUBLISHED_ISO,
+        dateModified: SITE_CONTENT_UPDATED_ISO,
+        inLanguage: language,
+        dependencies: "iPhone running iOS 17 or later",
+        proficiencyLevel: "Beginner",
+        author: { "@id": DEVELOPER_SCHEMA["@id"] },
+        publisher: { "@id": DEVELOPER_SCHEMA["@id"] },
+        about: { "@id": SOFTWARE_SCHEMA_ID },
+        mainEntityOfPage: { "@id": webpageId },
+        mentions: topic.mentions.map((name) => ({ "@type": "Thing", name })),
+      },
+      ...howToNodes,
+      {
+        "@type": "FAQPage",
+        "@id": `${topicUrl}#faq`,
+        url: `${topicUrl}#faq`,
+        inLanguage: language,
+        isPartOf: { "@id": webpageId },
+        about: { "@id": SOFTWARE_SCHEMA_ID },
+        mainEntity: topic.faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
       },
     ],
   };

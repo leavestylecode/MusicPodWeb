@@ -184,6 +184,25 @@ img.mp-source-icon { object-fit: contain; }
   font-weight: 560;
 }
 
+.mp-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  color: var(--mp-text);
+  font-size: .875rem;
+  font-weight: 580;
+  text-decoration: underline;
+  text-decoration-color: var(--mp-line);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms ease, opacity 160ms ease;
+}
+
+.mp-inline-link:hover {
+  text-decoration-color: currentColor;
+  opacity: .78;
+}
+
 .mp-personalize-grid,
 .mp-faq {
   display: grid;
@@ -299,8 +318,8 @@ html[data-theme="dark"] .product-page .site-footer {
   .mp-theme-visual .product-device { width: 230px; top: 14px; }
   .mp-sources { grid-template-columns: 1fr; gap: 1.25rem; }
   .mp-source { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 1rem; padding-top: 1.25rem; }
-  .mp-source-icon { grid-row: 1 / span 3; }
-  .mp-source :is(h3, p) { grid-column: 2; }
+  .mp-source-icon { grid-row: 1 / span 4; }
+  .mp-source :is(h3, p, a) { grid-column: 2; }
   .mp-source h3 { margin: 0; }
   .mp-source .mp-source-requirement { padding-top: 8px; }
 

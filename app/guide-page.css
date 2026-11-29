@@ -16,10 +16,19 @@ html[data-theme="dark"] .guide-page .privacy-main {
 
 .guide-page .privacy-hero h1 {
   margin: 0;
-  font-size: clamp(40px, 4.5vw, 60px);
-  letter-spacing: -0.045em;
-  line-height: 1.15;
+  font-size: clamp(36px, 4.4vw, 56px);
+  letter-spacing: -0.042em;
+  line-height: 1.14;
   overflow-wrap: anywhere;
+}
+
+.guide-eyebrow {
+  margin: 0 0 12px;
+  color: var(--red);
+  font-size: 0.78rem;
+  font-weight: 680;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .guide-page .privacy-intro {
@@ -96,6 +105,98 @@ html[data-theme="dark"] .guide-page .privacy-main {
 .guide-screenshot {
   width: min(100%, 240px);
   margin: 32px 0 0;
+}
+
+.guide-table-wrap {
+  width: 100%;
+  margin: 24px 0 8px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.guide-comparison {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+  line-height: 1.58;
+}
+
+.guide-comparison th,
+.guide-comparison td {
+  padding: 14px 16px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-comparison thead th {
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 680;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.guide-comparison tbody th {
+  color: var(--ink);
+  font-weight: 640;
+  white-space: nowrap;
+}
+
+.guide-comparison tbody td {
+  color: var(--muted);
+}
+
+.guide-comparison tbody tr:last-child th,
+.guide-comparison tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.guide-faq-list {
+  border-top: 1px solid var(--line);
+}
+
+.guide-faq-list .faq-item {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.guide-related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.guide-related-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.guide-related-card strong {
+  font-size: 0.96rem;
+  font-weight: 660;
+  letter-spacing: -0.015em;
+}
+
+.guide-related-card span {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.55;
 }
 
 .guide-page .site-footer {

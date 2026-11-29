@@ -75,6 +75,9 @@ test("server-renders the international English product page", async () => {
   assert.match(html, /Leavestylecode/);
   assert.match(html, /href="\/en\/privacy"/);
   assert.match(html, /href="\/en\/ipod-music"/);
+  assert.match(html, /href="\/en\/apple-music-ipod"/);
+  assert.match(html, /href="\/en\/offline-music-player"/);
+  assert.match(html, /href="\/en\/cover-flow"/);
   assert.match(html, /href="\/zh-cn"/);
   assert.match(html, /hreflang="fr"/i);
   assert.match(html, /name="robots" content="index, follow"/i);
@@ -95,12 +98,14 @@ test("server-renders the international English product page", async () => {
   assert.match(response.headers.get("link") ?? "", /https:\/\/www\.musicpod\.app\/llms\.txt>; rel="describedby"; type="text\/markdown"/);
   assert.match(html, /id="faq"/);
   assert.match(html, /<h2 id="faq-title">FAQ<\/h2>/);
-  assert.equal((html.match(/<details class="faq-item"/g) ?? []).length, 4);
+  assert.equal((html.match(/<details class="faq-item"/g) ?? []).length, 6);
   assert.doesNotMatch(html, /What is MusicPod\?|Is there an iPod app for iPhone\?/);
   assert.match(html, /Is MusicPod free\?/);
   assert.match(html, /Does MusicPod need an account\?/);
   assert.match(html, /Which local audio formats are supported\?/);
   assert.match(html, /Which iPhones are supported\?/);
+  assert.match(html, /Does MusicPod work with Apple Music and Spotify\?/);
+  assert.match(html, /Can I import local music to iPhone without a computer\?/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|\/_vinext\/image/i);
 });
 
@@ -165,8 +170,11 @@ test("server-renders the localized iPod music guide", async () => {
   assert.match(html, /"@type":"BreadcrumbList"/);
   assert.match(html, /property="og:type" content="article"/i);
   assert.match(html, /property="article:published_time" content="2026-09-17T00:00:00Z"/i);
-  assert.match(html, /property="article:modified_time" content="2026-11-25T00:00:00Z"/i);
-  assert.match(html, /<time dateTime="2026-11-25">/i);
+  assert.match(html, /property="article:modified_time" content="2026-11-30T00:00:00Z"/i);
+  assert.match(html, /<time dateTime="2026-11-30">/i);
+  assert.match(html, /href="\/en\/apple-music-ipod"/);
+  assert.match(html, /href="\/en\/offline-music-player"/);
+  assert.match(html, /href="\/en\/cover-flow"/);
   assert.match(html, /class="privacy-intro"/);
   assert.match(html, /class="privacy-toc guide-toc"/);
   assert.match(html, /href="#import-local-music"/);
@@ -318,7 +326,7 @@ test("keeps product and guide SEO consistent across all nine languages", async (
         const faq = graphs.find((entry) => entry["@type"] === "FAQPage");
         assert.equal(app?.url, `https://www.musicpod.app${home}`, home);
         assert.equal(app?.inLanguage, language, home);
-        assert.equal(app?.dateModified, "2026-11-25T00:00:00Z", home);
+        assert.equal(app?.dateModified, "2026-11-30T00:00:00Z", home);
         assert.equal(app?.screenshot, `https://www.musicpod.app/product/captures/${locale}/classic.webp`, home);
         assert.equal(app?.offers.price, "0", home);
         assert.equal(app?.isAccessibleForFree, true, home);
@@ -328,14 +336,14 @@ test("keeps product and guide SEO consistent across all nine languages", async (
         assert.ok(app.featureList.some((item) => item.includes("FLAC")), home);
         assert.equal(app.aggregateRating, undefined, home);
         assert.equal(faq?.inLanguage, language, home);
-        assert.equal(faq?.mainEntity?.length, 4, home);
+        assert.equal(faq?.mainEntity?.length, 6, home);
       } else {
         const article = graphs.find((entry) => entry["@type"] === "TechArticle");
         const howTos = graphs.filter((entry) => entry["@type"] === "HowTo");
         assert.ok(graphs.every((entry) => entry["@type"] !== "FAQPage"), guide);
         assert.equal(article?.inLanguage, language, guide);
         assert.equal(article?.datePublished, "2026-09-17T00:00:00Z", guide);
-        assert.equal(article?.dateModified, "2026-11-25T00:00:00Z", guide);
+        assert.equal(article?.dateModified, "2026-11-30T00:00:00Z", guide);
         assert.equal(howTos.length, 3, guide);
       }
     }
@@ -392,6 +400,71 @@ test("selects a locale from browser preferences and remembers an explicit choice
   });
   assert.equal(guideJapanese.status, 307);
   assert.equal(guideJapanese.headers.get("location"), "https://musicpod.example/ja/ipod-music");
+
+  for (const [route, acceptLanguage, expectedLocale] of [
+    ["/apple-music-ipod", "zh-CN,zh;q=0.9", "zh-cn"],
+    ["/offline-music-player", "ko-KR,ko;q=0.9", "ko"],
+    ["/cover-flow", "de-DE,de;q=0.9", "de"],
+  ]) {
+    const redirected = await render(route, { "accept-language": acceptLanguage });
+    assert.equal(redirected.status, 307, route);
+    assert.equal(redirected.headers.get("location"), `https://musicpod.example/${expectedLocale}${route}`, route);
+  }
+});
+
+test("server-renders all high-intent SEO topic pages across all nine languages", async () => {
+  const languages = [
+    ["en", "en"], ["zh-cn", "zh-CN"], ["zh-tw", "zh-TW"],
+    ["ja", "ja"], ["ko", "ko"], ["es", "es"], ["fr", "fr"],
+    ["de", "de"], ["pt-br", "pt-BR"],
+  ];
+  const slugs = ["apple-music-ipod", "offline-music-player", "cover-flow"];
+  const titles = new Set();
+  const descriptions = new Set();
+
+  await Promise.all(
+    slugs.flatMap((slug) =>
+      languages.map(async ([locale, language]) => {
+        const pathname = `/${locale}/${slug}`;
+        const response = await render(pathname);
+        assert.equal(response.status, 200, pathname);
+        const html = await response.text();
+
+        assert.equal((html.match(/<h1\b/g) ?? []).length, 1, pathname);
+        assert.ok(html.includes(`<html lang="${language}">`), pathname);
+        assert.ok(html.includes(`rel="canonical" href="https://www.musicpod.app${pathname}"`), pathname);
+        assert.match(html, /name="robots" content="index, follow"/i, pathname);
+        assert.equal((html.match(/<link rel="alternate"/gi) ?? []).length, 10, pathname);
+        assert.match(html, /property="article:published_time" content="2026-11-30T00:00:00Z"/i, pathname);
+        assert.match(html, /property="article:modified_time" content="2026-11-30T00:00:00Z"/i, pathname);
+        assert.match(html, /class="guide-comparison"/, pathname);
+        assert.match(html, /class="guide-related-grid"/, pathname);
+        assert.equal((html.match(/<details class="faq-item"/g) ?? []).length, 3, pathname);
+
+        const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+        const description = html.match(/name="description" content="([^"]+)"/)?.[1];
+        assert.ok(title && description, pathname);
+        assert.ok(!titles.has(title), `Unique topic title: ${pathname}`);
+        assert.ok(!descriptions.has(description), `Unique topic description: ${pathname}`);
+        titles.add(title);
+        descriptions.add(description);
+
+        const graphs = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
+          .flatMap((match) => JSON.parse(match[1])["@graph"]);
+        const webPage = graphs.find((entry) => entry["@type"] === "WebPage");
+        const article = graphs.find((entry) => entry["@type"] === "TechArticle");
+        const faq = graphs.find((entry) => entry["@type"] === "FAQPage");
+        const howTos = graphs.filter((entry) => entry["@type"] === "HowTo");
+
+        assert.equal(article?.inLanguage, language, pathname);
+        assert.equal(article?.datePublished, "2026-11-30T00:00:00Z", pathname);
+        assert.equal(article?.dateModified, "2026-11-30T00:00:00Z", pathname);
+        assert.equal(webPage?.breadcrumb?.itemListElement?.length, 3, pathname);
+        assert.equal(faq?.mainEntity?.length, 3, pathname);
+        assert.ok(howTos.length >= 1, pathname);
+      }),
+    ),
+  );
 });
 
 test("publishes GEO discovery endpoints for AI search engines", async () => {
@@ -412,6 +485,9 @@ test("publishes GEO discovery endpoints for AI search engines", async () => {
   assert.match(llms, /FLAC/);
   assert.match(llms, /LRC/);
   assert.match(llms, /https:\/\/www\.musicpod\.app\/en\/ipod-music/);
+  assert.match(llms, /https:\/\/www\.musicpod\.app\/en\/apple-music-ipod/);
+  assert.match(llms, /https:\/\/www\.musicpod\.app\/en\/offline-music-player/);
+  assert.match(llms, /https:\/\/www\.musicpod\.app\/en\/cover-flow/);
   assert.match(llms, /https:\/\/www\.musicpod\.app\/zh-cn/);
   assert.match(llms, /https:\/\/www\.musicpod\.app\/llms-full\.txt/);
   assert.doesNotMatch(llms, /\/reward\b/);
@@ -422,13 +498,14 @@ test("publishes GEO discovery endpoints for AI search engines", async () => {
   assert.match(llmsFull, /NCM, QMC, KGM/);
   assert.match(llmsFull, /中文核心信息与使用指南/);
   assert.match(llmsFull, /https:\/\/www\.musicpod\.app\/pt-br\/ipod-music/);
+  assert.match(llmsFull, /https:\/\/www\.musicpod\.app\/zh-cn\/offline-music-player/);
   assert.doesNotMatch(llmsFull, /\/reward\b/);
 
   const keyFile = (await readFile(new URL(`../public/${INDEXNOW_KEY}.txt`, import.meta.url), "utf8")).trim();
   assert.equal(keyFile, INDEXNOW_KEY);
   const indexNow = buildIndexNowPayload();
   assert.equal(indexNow.keyLocation, INDEXNOW_KEY_LOCATION);
-  assert.equal(indexNow.urlList.length, 27);
+  assert.equal(indexNow.urlList.length, 54);
   assert.ok(indexNow.urlList.every((url) => !url.includes("/reward")));
 });
 
@@ -450,14 +527,19 @@ test("publishes international discovery metadata", async () => {
   assert.match(sitemap, /https:\/\/www\.musicpod\.app\/en/);
   assert.match(sitemap, /https:\/\/www\.musicpod\.app\/en\/privacy/);
   assert.match(sitemap, /https:\/\/www\.musicpod\.app\/en\/ipod-music/);
+  assert.match(sitemap, /https:\/\/www\.musicpod\.app\/en\/apple-music-ipod/);
+  assert.match(sitemap, /https:\/\/www\.musicpod\.app\/en\/offline-music-player/);
+  assert.match(sitemap, /https:\/\/www\.musicpod\.app\/en\/cover-flow/);
   assert.match(sitemap, /https:\/\/www\.musicpod\.app\/pt-br\/ipod-music/);
+  assert.match(sitemap, /https:\/\/www\.musicpod\.app\/pt-br\/cover-flow/);
   assert.match(sitemap, /https:\/\/www\.musicpod\.app\/pt-br/);
   assert.match(sitemap, /https:\/\/www\.musicpod\.app\/pt-br\/privacy/);
   assert.match(sitemap, /https:\/\/www\.musicpod\.app\/zh-cn\/privacy/);
+  assert.equal((sitemap.match(/<loc>/g) ?? []).length, 54);
   assert.doesNotMatch(sitemap, /reward/);
   assert.match(sitemap, /hreflang="ja"/);
   assert.match(sitemap, /hreflang="x-default"/);
-  assert.match(sitemap, /<lastmod>2026-11-25T00:00:00\.000Z<\/lastmod>/);
+  assert.match(sitemap, /<lastmod>2026-11-30T00:00:00\.000Z<\/lastmod>/);
   assert.match(robots, /Sitemap: https:\/\/www\.musicpod\.app\/sitemap\.xml/i);
   assert.match(robots, /Host: https:\/\/www\.musicpod\.app\//i);
   assert.match(robots, /User-Agent: OAI-SearchBot/i);

@@ -4,6 +4,7 @@ import { getIpodMusicDictionary } from "./ipod-music-dictionaries";
 import { localeDetails, localePath, locales } from "./locales";
 import { privacyPolicyConfig } from "./privacy-config";
 import { getProductCopy } from "./product-dictionaries";
+import { getSeoTopicsForLocale } from "./seo-topics";
 import {
   CONTACT_EMAIL,
   DEVELOPER_BRAND,
@@ -36,11 +37,15 @@ export function buildLlmsTxt(): string {
   const formats = SUPPORTED_AUDIO_FORMATS.join(", ");
   const unsupported = UNSUPPORTED_ENCRYPTED_FORMATS.join(", ");
 
+  const enTopics = getSeoTopicsForLocale("en");
   const localePages = locales.map((locale) => {
     const info = localeDetails[locale];
     const home = siteUrl(localePath(locale));
     const guide = siteUrl(localePath(locale, "/ipod-music"));
-    return `- ${info.label} (${info.htmlLang}): [Product](${home}) | [Guide](${guide}) | [App Store](${appStoreUrl(locale)})`;
+    const appleMusic = siteUrl(localePath(locale, "/apple-music-ipod"));
+    const offline = siteUrl(localePath(locale, "/offline-music-player"));
+    const coverFlow = siteUrl(localePath(locale, "/cover-flow"));
+    return `- ${info.label} (${info.htmlLang}): [Product](${home}) | [Guide](${guide}) | [Apple Music & Spotify](${appleMusic}) | [Offline FLAC](${offline}) | [Cover Flow](${coverFlow}) | [App Store](${appStoreUrl(locale)})`;
   });
 
   const privacyPages = locales.map((locale) => {
@@ -74,6 +79,9 @@ export function buildLlmsTxt(): string {
     "## Primary Pages",
     `- [MusicPod Overview (English)](${siteUrl("/en")}): ${SITE_DESCRIPTION}`,
     `- [MusicPod User Guide (English)](${siteUrl("/en/ipod-music")}): Step-by-step instructions for importing local audio, Apple Music, Spotify, click wheel controls, and Cover Flow.`,
+    ...enTopics.map(
+      (topic) => `- [${topic.meta.title}](${siteUrl(`/en/${topic.slug}`)}): ${topic.meta.description}`,
+    ),
     `- [Privacy Policy (English)](${siteUrl("/en/privacy")}): Data handling, permissions, and privacy principles (updated ${privacyPolicyConfig.lastUpdated}).`,
     `- [Full AI Reference (llms-full.txt)](${siteUrl("/llms-full.txt")}): Single-file knowledge base with complete specifications, compatibility matrix, guides, and bilingual Q&A.`,
     "",
@@ -182,7 +190,7 @@ export function buildLlmsFullTxt(): string {
     `- **Spotify**：${zhProduct.spotifyBody}${zhProduct.spotifyRequirement}`,
     `- **${zhProduct.localMusic}**：${zhProduct.localBody}${zhProduct.localRequirement}`,
     ...zh.faq.items.map((item) => `- **${item.question}** ${item.answer}`),
-    `- **官方中文页面**：[产品首页](${siteUrl("/zh-cn")}) | [使用指南](${siteUrl("/zh-cn/ipod-music")}) | [隐私政策](${siteUrl("/zh-cn/privacy")}) | [App Store](${appStoreUrl("zh-cn")})`,
+    `- **官方中文页面**：[产品首页](${siteUrl("/zh-cn")}) | [使用指南](${siteUrl("/zh-cn/ipod-music")}) | [Apple Music 与 Spotify](${siteUrl("/zh-cn/apple-music-ipod")}) | [离线本地 FLAC](${siteUrl("/zh-cn/offline-music-player")}) | [Cover Flow](${siteUrl("/zh-cn/cover-flow")}) | [隐私政策](${siteUrl("/zh-cn/privacy")}) | [App Store](${appStoreUrl("zh-cn")})`,
     "",
     ...renderGuideSections(zhGuide.sections),
     "## 7. Privacy & Data Handling",
@@ -199,7 +207,7 @@ export function buildLlmsFullTxt(): string {
     "",
     ...locales.map((locale) => {
       const info = localeDetails[locale];
-      return `- **${info.label} (${info.htmlLang})**: Home ${siteUrl(localePath(locale))} | Guide ${siteUrl(localePath(locale, "/ipod-music"))} | Privacy ${siteUrl(localePath(locale, "/privacy"))} | App Store ${appStoreUrl(locale)}`;
+      return `- **${info.label} (${info.htmlLang})**: Home ${siteUrl(localePath(locale))} | Guide ${siteUrl(localePath(locale, "/ipod-music"))} | Apple Music ${siteUrl(localePath(locale, "/apple-music-ipod"))} | Offline FLAC ${siteUrl(localePath(locale, "/offline-music-player"))} | Cover Flow ${siteUrl(localePath(locale, "/cover-flow"))} | Privacy ${siteUrl(localePath(locale, "/privacy"))} | App Store ${appStoreUrl(locale)}`;
     }),
     "",
     "## 9. Related Apps by LeaveStyle",

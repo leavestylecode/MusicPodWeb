@@ -10,6 +10,7 @@ import { appStoreUrl } from "../../lib/app-store";
 import { getDictionary } from "../../lib/dictionaries";
 import { getIpodMusicDictionary } from "../../lib/ipod-music-dictionaries";
 import { getProductCopy } from "../../lib/product-dictionaries";
+import { getSeoTopicsForLocale, getTopicUiLabels } from "../../lib/seo-topics";
 import "../product-page.css";
 import { isLocale, localePath } from "../../lib/locales";
 import { DEVELOPER_BRAND, DEVELOPER_URL } from "../../lib/site";
@@ -27,6 +28,8 @@ export default async function MusicPodPage({
   const messages = getDictionary(locale);
   const guide = getIpodMusicDictionary(locale);
   const product = getProductCopy(locale);
+  const topics = getSeoTopicsForLocale(locale);
+  const topicUi = getTopicUiLabels(locale);
   const home = localePath(locale);
   const downloadHref = appStoreUrl(locale);
   const structuredData = buildHomeStructuredData(locale);
@@ -81,12 +84,18 @@ export default async function MusicPodPage({
               <h3>Apple Music</h3>
               <p>{product.appleBody}</p>
               <p className="mp-source-requirement">{product.appleRequirement}</p>
+              <Link className="mp-inline-link" href={`${home}/apple-music-ipod`}>
+                {topicUi.appleMusicCta}<span aria-hidden="true"> →</span>
+              </Link>
             </article>
             <article className="mp-source">
               <Image alt="" className="mp-source-icon" height={42} src="/product/sources/spotify.svg" unoptimized width={42} />
               <h3>Spotify</h3>
               <p>{product.spotifyBody}</p>
               <p className="mp-source-requirement">{product.spotifyRequirement}</p>
+              <Link className="mp-inline-link" href={`${home}/apple-music-ipod#spotify`}>
+                {topicUi.spotifyCta}<span aria-hidden="true"> →</span>
+              </Link>
             </article>
             <article className="mp-source">
               <div className="mp-source-icon mp-source-local">
@@ -98,6 +107,9 @@ export default async function MusicPodPage({
               <h3>{product.localMusic}</h3>
               <p>{product.localBody}</p>
               <p className="mp-source-requirement">{product.localRequirement}</p>
+              <Link className="mp-inline-link" href={`${home}/offline-music-player`}>
+                {topicUi.localMusicCta}<span aria-hidden="true"> →</span>
+              </Link>
             </article>
           </div>
         </section>
@@ -111,6 +123,9 @@ export default async function MusicPodPage({
                 <figcaption>
                   <h3>{messages.wheel.kicker}</h3>
                   <p>{messages.wheel.body}</p>
+                  <Link className="mp-inline-link" href={`${home}/ipod-music#click-wheel`}>
+                    {topicUi.clickWheelCta}<span aria-hidden="true"> →</span>
+                  </Link>
                 </figcaption>
               </figure>
               <figure>
@@ -118,6 +133,9 @@ export default async function MusicPodPage({
                 <figcaption>
                   <h3>{messages.highlights.coverFlow.kicker}</h3>
                   <p>{messages.highlights.coverFlow.body}</p>
+                  <Link className="mp-inline-link" href={`${home}/cover-flow`}>
+                    {topicUi.coverFlowCta}<span aria-hidden="true"> →</span>
+                  </Link>
                 </figcaption>
               </figure>
               <figure>
@@ -197,6 +215,11 @@ export default async function MusicPodPage({
         </div>
         <div className="footer-meta">
           <Link className="footer-link" href={`${home}/ipod-music`}>{guide.pageLabel}</Link>
+          {topics.map((topic) => (
+            <Link className="footer-link" href={`${home}/${topic.slug}`} key={topic.slug}>
+              {topic.navLabel}
+            </Link>
+          ))}
           <Link className="footer-link" href={`${home}/privacy`}>{messages.footer.privacy}</Link>
           <a
             className="footer-link"

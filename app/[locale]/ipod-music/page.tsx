@@ -11,6 +11,7 @@ import { appStoreUrl } from "../../../lib/app-store";
 import { getDictionary } from "../../../lib/dictionaries";
 import { getIpodMusicDictionary } from "../../../lib/ipod-music-dictionaries";
 import { getPrivacyDictionary } from "../../../lib/privacy-dictionaries";
+import { getSeoTopicsForLocale, getTopicUiLabels } from "../../../lib/seo-topics";
 import { isLocale, localeDetails, localePath, locales, type Locale } from "../../../lib/locales";
 import {
   DEVELOPER_BRAND,
@@ -97,6 +98,8 @@ export default async function IpodMusicPage({
   const siteMessages = getDictionary(locale);
   const privacyMessages = getPrivacyDictionary(locale);
   const messages = getIpodMusicDictionary(locale);
+  const topics = getSeoTopicsForLocale(locale);
+  const topicUi = getTopicUiLabels(locale);
   const home = localePath(locale);
   const downloadHref = appStoreUrl(locale);
   const structuredData = buildGuideStructuredData(locale);
@@ -168,6 +171,20 @@ export default async function IpodMusicPage({
                 </div>
               </section>
             ))}
+
+            <section aria-labelledby="related-guides-title" className="privacy-section guide-related">
+              <h2 id="related-guides-title">{topicUi.relatedHeading}</h2>
+              <div className="privacy-section-body">
+                <div className="guide-related-grid">
+                  {topics.map((topic) => (
+                    <Link className="guide-related-card" href={`${home}/${topic.slug}`} key={topic.slug}>
+                      <strong>{topic.navLabel}</strong>
+                      <span>{topic.cardSummary}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </section>
           </article>
         </div>
       </main>
@@ -176,6 +193,12 @@ export default async function IpodMusicPage({
         <PortfolioLinks locale={locale} />
         <p>© 2026 MusicPod</p>
         <div className="footer-meta">
+          <Link className="footer-link" href={home}>{topicUi.homeLink}</Link>
+          {topics.map((topic) => (
+            <Link className="footer-link" href={`${home}/${topic.slug}`} key={topic.slug}>
+              {topic.navLabel}
+            </Link>
+          ))}
           <Link className="footer-link" href={`${home}/privacy`}>{siteMessages.footer.privacy}</Link>
           <a
             className="footer-link"
