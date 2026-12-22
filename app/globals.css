@@ -602,6 +602,24 @@ html[data-theme="dark"] .app-store-badge-white { display: block; }
   color: var(--red);
 }
 
+.music-source-badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-start: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  letter-spacing: normal;
+  font-weight: 650;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--badge-accent) 12%, transparent);
+  color: color-mix(in srgb, var(--badge-accent) 52%, var(--ink));
+}
+
+.music-source-badge-apple-music { --badge-accent: #fa2348; }
+.music-source-badge-spotify { --badge-accent: #e38b00; }
+
 .site-footer {
   display: flex;
   flex-wrap: wrap;

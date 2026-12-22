@@ -57,6 +57,9 @@ test("server-renders the international English product page", async () => {
     ["top", "music-sources", "experience", "personalize", "faq", "availability"],
   );
   assert.match(html, /id="library-title">Music sources<\/h2>/);
+  assert.match(html, /Apple Music <span[^>]*>Recommended<\/span>/);
+  assert.match(html, /best listening experience in MusicPod/);
+  assert.match(html, /Development Mode.*full API access/);
   assert.match(html, /Playback requires the Spotify app and Spotify Premium/);
   assert.match(html, /offline listening, with synced lyrics from LRC files/);
   assert.doesNotMatch(html, /hero-reward-button|mp-hero-meta|mp-gestures/);
@@ -351,6 +354,17 @@ test("keeps product and guide SEO consistent across all nine languages", async (
     const sources = homeHtml.match(/<section\b[^>]*id="music-sources"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
     assert.match(sources, /<\/h2>\s*<div class="mp-sources">/, home);
     assert.equal((homeHtml.match(/class="mp-source"/g) ?? []).length, 3, home);
+    assert.match(sources, /Apple Music <span[^>]*>[^<]+<\/span>/, home);
+    assert.match(sources, /Spotify <span[^>]*>Beta<\/span>/, home);
+    const limit = sources.match(/id="spotify-limit"[^>]*>(.*?)<\/p>/s)?.[1].replace(/<[^>]+>/g, "").trim() ?? "";
+    assert.match(limit, /Spotify/, home);
+    assert.match(limit, /API/, home);
+    assert.ok(guideHtml.includes(limit), guide);
+    if (locale === "zh-cn") {
+      assert.match(sources, /Apple Music <span[^>]*>推荐<\/span>/);
+      assert.match(sources, /聆听体验最佳/);
+      assert.match(limit, /开发者模式.*尚未获得完整的 API 授权.*暂时无法解除/);
+    }
     assert.ok(!homeHtml.includes(`href="${home}/reward"`), home);
     assert.ok(homeHtml.includes(`href="${guide}"`), home);
     assert.deepEqual([...guideHtml.matchAll(/class="privacy-section" id="([^"]+)"/g)].map((match) => match[1]), sectionIds, guide);
@@ -438,6 +452,11 @@ test("server-renders all high-intent SEO topic pages across all nine languages",
         assert.match(html, /property="article:published_time" content="2026-11-30T00:00:00Z"/i, pathname);
         assert.match(html, /property="article:modified_time" content="2026-11-30T00:00:00Z"/i, pathname);
         assert.match(html, /class="guide-comparison"/, pathname);
+        if (slug === "apple-music-ipod") {
+          const spotify = html.match(/<section[^>]*id="spotify">([\s\S]*?)<\/section>/)?.[1] ?? "";
+          assert.match(spotify, /Beta<\/span>/, pathname);
+          assert.match(spotify, /API/, pathname);
+        }
         assert.match(html, /class="guide-related-grid"/, pathname);
         assert.equal((html.match(/<details class="faq-item"/g) ?? []).length, 3, pathname);
 

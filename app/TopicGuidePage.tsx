@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppStoreBadge } from "./AppStoreBadge";
+import { MusicSourceBadge } from "./MusicSourceBadge";
 import { PortfolioLinks } from "./PortfolioLinks";
 import { ProductCapture } from "./ProductCapture";
 import { SiteHeader } from "./SiteHeader";
@@ -207,7 +208,12 @@ export async function TopicGuidePage({
 
             {topic.sections.map((section) => (
               <section className="privacy-section" id={section.id} key={section.id}>
-                <h2>{section.title}</h2>
+                <h2>
+                  {section.title}
+                  {(section.id === "apple-music" || section.id === "spotify") && (
+                    <MusicSourceBadge locale={locale} source={section.id} />
+                  )}
+                </h2>
                 <div className="privacy-section-body">
                   {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                   {section.steps ? (
@@ -289,7 +295,7 @@ export async function TopicGuidePage({
             rel="author external noopener"
             target="_blank"
           >
-            {DEVELOPER_BRAND}<span aria-hidden="true"> ↗</span>
+            {DEVELOPER_BRAND}
           </a>
           <a className="footer-link" href={downloadHref} rel="external noopener" target="_blank">App Store</a>
         </div>

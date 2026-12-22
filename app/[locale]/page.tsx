@@ -3,17 +3,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppStoreBadge } from "../AppStoreBadge";
 import { BrandIcon } from "../BrandIcon";
+import { MusicSourceBadge } from "../MusicSourceBadge";
 import { ProductCapture } from "../ProductCapture";
 import { SiteHeader } from "../SiteHeader";
-import { PortfolioLinks } from "../PortfolioLinks";
 import { appStoreUrl } from "../../lib/app-store";
 import { getDictionary } from "../../lib/dictionaries";
 import { getIpodMusicDictionary } from "../../lib/ipod-music-dictionaries";
 import { getProductCopy } from "../../lib/product-dictionaries";
-import { getSeoTopicsForLocale, getTopicUiLabels } from "../../lib/seo-topics";
+import { getTopicUiLabels } from "../../lib/seo-topics";
 import "../product-page.css";
 import { isLocale, localePath } from "../../lib/locales";
-import { DEVELOPER_BRAND, DEVELOPER_URL } from "../../lib/site";
+import { DEVELOPER_BRAND, developerHomeUrl } from "../../lib/site";
 import { buildHomeStructuredData, serializeJsonLd } from "../../lib/structured-data";
 
 export default async function MusicPodPage({
@@ -28,7 +28,6 @@ export default async function MusicPodPage({
   const messages = getDictionary(locale);
   const guide = getIpodMusicDictionary(locale);
   const product = getProductCopy(locale);
-  const topics = getSeoTopicsForLocale(locale);
   const topicUi = getTopicUiLabels(locale);
   const home = localePath(locale);
   const downloadHref = appStoreUrl(locale);
@@ -81,22 +80,29 @@ export default async function MusicPodPage({
           <div className="mp-sources">
             <article className="mp-source">
               <Image alt="" className="mp-source-icon" height={48} src="/product/sources/apple-music.png" unoptimized width={48} />
-              <h3>Apple Music</h3>
+              <h3>Apple Music <MusicSourceBadge locale={locale} source="apple-music" /></h3>
               <p>{product.appleBody}</p>
               <p className="mp-source-requirement">{product.appleRequirement}</p>
               <Link className="mp-inline-link" href={`${home}/apple-music-ipod`}>
                 {topicUi.appleMusicCta}<span aria-hidden="true"> →</span>
               </Link>
             </article>
-            <article className="mp-source">
+            <article aria-describedby="spotify-limit" className="mp-source">
               <Image alt="" className="mp-source-icon" height={42} src="/product/sources/spotify.svg" unoptimized width={42} />
-              <h3>Spotify</h3>
+              <h3>Spotify <MusicSourceBadge locale={locale} source="spotify" /></h3>
               <p>{product.spotifyBody}</p>
               <p className="mp-source-requirement">{product.spotifyRequirement}</p>
               <Link className="mp-inline-link" href={`${home}/apple-music-ipod#spotify`}>
                 {topicUi.spotifyCta}<span aria-hidden="true"> →</span>
               </Link>
             </article>
+            <p className="mp-spotify-limit" id="spotify-limit">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3">
+                <circle cx="8" cy="8" r="6.75" />
+                <path d="M8 7v4M8 4.75v.25" strokeLinecap="round" />
+              </svg>
+              {product.spotifyLimit}
+            </p>
             <article className="mp-source">
               <div className="mp-source-icon mp-source-local">
                 <svg aria-hidden="true" fill="none" height="29" viewBox="0 0 32 32" width="29">
@@ -208,28 +214,33 @@ export default async function MusicPodPage({
       </main>
 
       <footer className="site-footer mp-container">
-        <PortfolioLinks locale={locale} />
-        <div className="footer-brand">
-          <BrandIcon size={28} />
-          <strong>MusicPod</strong>
+        <div className="mp-footer-brand">
+          <div className="footer-brand">
+            <BrandIcon size={28} />
+            <strong>MusicPod</strong>
+          </div>
+          {/* Preserve iPip's embed markup verbatim in the rendered HTML. */}
+          <div
+            className="mp-ipip-badge"
+            dangerouslySetInnerHTML={{
+              __html: '<a href="https://ipip.fyi/apps/musicpod?ref=badge"><img src="https://ipip.fyi/badge/musicpod.svg" alt="MusicPod on iPip" width="220" height="56"></a>',
+            }}
+          />
         </div>
         <div className="footer-meta">
           <Link className="footer-link" href={`${home}/ipod-music`}>{guide.pageLabel}</Link>
-          {topics.map((topic) => (
-            <Link className="footer-link" href={`${home}/${topic.slug}`} key={topic.slug}>
-              {topic.navLabel}
-            </Link>
-          ))}
           <Link className="footer-link" href={`${home}/privacy`}>{messages.footer.privacy}</Link>
-          <a
-            className="footer-link"
-            href={`${DEVELOPER_URL}${locale.startsWith("zh") ? "" : "en"}`}
-            rel="author external noopener"
-            target="_blank"
-          >
-            {DEVELOPER_BRAND}<span aria-hidden="true"> ↗</span>
-          </a>
-          <p>© 2026 MusicPod</p>
+          <p>
+            © 2026 MusicPod ·{" "}
+            <a
+              className="footer-link"
+              href={developerHomeUrl(locale)}
+              rel="author external noopener"
+              target="_blank"
+            >
+              {DEVELOPER_BRAND}
+            </a>
+          </p>
         </div>
       </footer>
     </div>

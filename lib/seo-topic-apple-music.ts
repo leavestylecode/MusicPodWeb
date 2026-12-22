@@ -1,4 +1,5 @@
 import type { Locale } from "./locales";
+import { getProductCopy } from "./product-dictionaries";
 import type { SeoTopicCopy } from "./seo-topic-types";
 
 export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
@@ -46,6 +47,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
         paragraphs: [
           "Want an iPod-style interface for Spotify on iPhone? MusicPod lets you browse and play your saved Spotify songs, albums, and playlists using the same classic wheel and full-screen artwork player.",
           "Spotify playback connects directly through the official Spotify app and requires a Spotify Premium account.",
+          getProductCopy("en").spotifyLimit,
         ],
         steps: [
           "Make sure the Spotify app is installed on your iPhone and signed in to a Spotify Premium account.",
@@ -79,7 +81,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
       },
       {
         question: "Does MusicPod work with Spotify on iPhone?",
-        answer: "Yes. Select Spotify as your music source inside MusicPod to browse and play saved songs, albums, and playlists. Playback requires the Spotify app and Spotify Premium.",
+        answer: getProductCopy("en").spotifyFaq,
       },
     ],
     mentions: ["Apple Music", "Spotify", "iPod", "Click Wheel", "Cover Flow", "MusicKit", "iPhone"],
@@ -128,6 +130,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
         paragraphs: [
           "想在 iPhone 上用复古 iPod 界面听 Spotify？MusicPod 支持连接你的 Spotify 账号，用经典转盘和全屏封面波形界面播放你收藏的歌曲、专辑和歌单。",
           "播放时通过官方 Spotify App 协同完成，需使用 Spotify Premium 账号。",
+          getProductCopy("zh-cn").spotifyLimit,
         ],
         steps: [
           "先在 iPhone 上安装 Spotify App，并登录有效的 Spotify Premium 账号。",
@@ -161,7 +164,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
       },
       {
         question: "用 MusicPod 听 Spotify 需要什么条件？",
-        answer: "需要在同一台 iPhone 上安装 Spotify App，并登录 Spotify Premium 账号，即可在 MusicPod 中连接并播放收藏的歌曲、专辑和歌单。",
+        answer: getProductCopy("zh-cn").spotifyFaq,
       },
     ],
     mentions: ["Apple Music", "Spotify", "iPod", "Cover Flow", "MusicKit", "iPhone"],
@@ -210,6 +213,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
         paragraphs: [
           "想用復古 iPod 介面在 iPhone 上聽 Spotify，只需將來源切換為 Spotify 並登入帳號，即可用經典轉盤與全螢幕封面波形介面播放收藏音樂。",
           "播放時需安裝官方 Spotify App 並具備 Spotify Premium 資格。",
+          getProductCopy("zh-tw").spotifyLimit,
         ],
         steps: [
           "確認 iPhone 已安裝 Spotify App 並登入 Spotify Premium 帳號。",
@@ -243,7 +247,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
       },
       {
         question: "連接 Spotify 需要什麼條件？",
-        answer: "需要於 iPhone 安裝 Spotify App 並登入 Spotify Premium 帳號，即可在 MusicPod 內播放收藏的歌曲、專輯與播放清單。",
+        answer: getProductCopy("zh-tw").spotifyFaq,
       },
     ],
     mentions: ["Apple Music", "Spotify", "iPod", "Cover Flow", "MusicKit", "iPhone"],
@@ -292,6 +296,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
         paragraphs: [
           "Spotify のお気に入り曲やアルバム、プレイリストも、クラシックなホイール操作とフルスクリーンジャケット表示で楽しめます。",
           "再生には Spotify 公式アプリと Spotify Premium が必要です。",
+          getProductCopy("ja").spotifyLimit,
         ],
         steps: [
           "iPhone に Spotify アプリをインストールし、Spotify Premium アカウントでログインしておきます。",
@@ -325,7 +330,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
       },
       {
         question: "Spotify を使う条件はありますか？",
-        answer: "iPhone に Spotify アプリがインストールされており、Spotify Premium に加入している必要があります。",
+        answer: getProductCopy("ja").spotifyFaq,
       },
     ],
     mentions: ["Apple Music", "Spotify", "iPod", "Cover Flow", "MusicKit", "iPhone"],
@@ -374,6 +379,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
         paragraphs: [
           "Spotify의 저장된 곡과 앨범, 플레이리스트도 iPod 클릭 휠과 전체 화면 앨범 아트워크 화면으로 즐길 수 있습니다.",
           "재생에는 공식 Spotify 앱과 Spotify Premium 계정이 필요합니다.",
+          getProductCopy("ko").spotifyLimit,
         ],
         steps: [
           "iPhone에 Spotify 앱을 설치하고 Spotify Premium 계정에 로그인합니다.",
@@ -407,7 +413,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
       },
       {
         question: "Spotify 재생에는 무엇이 필요한가요?",
-        answer: "iPhone에 Spotify 앱이 설치되어 있어야 하며 Spotify Premium 계정으로 로그인해야 합니다.",
+        answer: getProductCopy("ko").spotifyFaq,
       },
     ],
     mentions: ["Apple Music", "Spotify", "iPod", "Cover Flow", "MusicKit", "iPhone"],
@@ -456,6 +462,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
         paragraphs: [
           "También puedes explorar y escuchar tus canciones, álbumes y playlists guardados de Spotify con el clásico control circular y la portada a pantalla completa.",
           "La reproducción funciona junto con la app oficial de Spotify y requiere Spotify Premium.",
+          getProductCopy("es").spotifyLimit,
         ],
         steps: [
           "Asegúrate de tener la app de Spotify instalada con sesión iniciada en Spotify Premium.",
@@ -489,7 +496,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
       },
       {
         question: "¿MusicPod funciona con Spotify?",
-        answer: "Sí, seleccionando Spotify como fuente de música dentro de la app. Requiere la app de Spotify y una cuenta Spotify Premium.",
+        answer: getProductCopy("es").spotifyFaq,
       },
     ],
     mentions: ["Apple Music", "Spotify", "iPod", "Cover Flow", "MusicKit", "iPhone"],
@@ -538,6 +545,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
         paragraphs: [
           "Profitez de la même molette rétro et de l’affichage plein écran pour parcourir vos titres, albums et playlists enregistrés sur Spotify.",
           "La lecture s’appuie sur l’app officielle Spotify et nécessite un abonnement Spotify Premium.",
+          getProductCopy("fr").spotifyLimit,
         ],
         steps: [
           "Vérifiez que l’app Spotify est installée sur votre iPhone et connectée à un compte Spotify Premium.",
@@ -571,7 +579,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
       },
       {
         question: "MusicPod est-il compatible avec Spotify ?",
-        answer: "Oui. Sélectionnez Spotify comme source musicale dans l’app. L’app Spotify et un abonnement Spotify Premium sont requis.",
+        answer: getProductCopy("fr").spotifyFaq,
       },
     ],
     mentions: ["Apple Music", "Spotify", "iPod", "Cover Flow", "MusicKit", "iPhone"],
@@ -620,6 +628,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
         paragraphs: [
           "Auch deine gespeicherten Spotify-Songs, Alben und Playlists lassen sich im klassischen iPod-Look mit Click Wheel und Vollbild-Cover steuern.",
           "Für die Wiedergabe werden die Spotify-App und Spotify Premium benötigt.",
+          getProductCopy("de").spotifyLimit,
         ],
         steps: [
           "Installiere die Spotify-App auf deinem iPhone und melde dich mit Spotify Premium an.",
@@ -653,7 +662,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
       },
       {
         question: "Unterstützt MusicPod Spotify?",
-        answer: "Ja. Wähle Spotify als Musikquelle in MusicPod aus. Für die Wiedergabe sind die Spotify-App und Spotify Premium erforderlich.",
+        answer: getProductCopy("de").spotifyFaq,
       },
     ],
     mentions: ["Apple Music", "Spotify", "iPod", "Cover Flow", "MusicKit", "iPhone"],
@@ -702,6 +711,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
         paragraphs: [
           "Você também pode ouvir suas músicas, álbuns e playlists salvos do Spotify com a mesma interface retrô de click wheel e capa em tela cheia.",
           "A reprodução usa o app oficial do Spotify e requer uma conta Spotify Premium.",
+          getProductCopy("pt-br").spotifyLimit,
         ],
         steps: [
           "Instale o app do Spotify no iPhone e entre com sua conta Spotify Premium.",
@@ -735,7 +745,7 @@ export const appleMusicTopicByLocale: Record<Locale, SeoTopicCopy> = {
       },
       {
         question: "O MusicPod funciona com Spotify?",
-        answer: "Sim. Basta escolher o Spotify como fonte de música no app. É necessário ter o app do Spotify e uma assinatura Spotify Premium.",
+        answer: getProductCopy("pt-br").spotifyFaq,
       },
     ],
     mentions: ["Apple Music", "Spotify", "iPod", "Cover Flow", "MusicKit", "iPhone"],

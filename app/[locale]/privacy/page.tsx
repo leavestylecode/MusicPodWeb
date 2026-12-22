@@ -203,7 +203,7 @@ export default async function PrivacyPage({
             rel="author external noopener"
             target="_blank"
           >
-            {siteMessages.footer.developer} {DEVELOPER_BRAND}<span aria-hidden="true"> ↗</span>
+            {siteMessages.footer.developer} {DEVELOPER_BRAND}
           </a>
           <p>© 2026 MusicPod. {siteMessages.footer.rights}</p>
         </div>

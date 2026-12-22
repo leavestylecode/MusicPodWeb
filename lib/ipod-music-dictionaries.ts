@@ -22,7 +22,7 @@ function spotifyGuideSection(locale: Locale, connect: string): GuideSection {
   return {
     id: "spotify",
     title: "Spotify",
-    paragraphs: [connect, product.spotifyRequirement],
+    paragraphs: [connect, product.spotifyRequirement, product.spotifyLimit],
   };
 }
 

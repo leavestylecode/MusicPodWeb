@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AppStoreBadge } from "../../AppStoreBadge";
+import { MusicSourceBadge } from "../../MusicSourceBadge";
 import { PortfolioLinks } from "../../PortfolioLinks";
 import { ProductCapture } from "../../ProductCapture";
 import { getProductCopy } from "../../../lib/product-dictionaries";
@@ -150,7 +151,10 @@ export default async function IpodMusicPage({
           <article className="privacy-document">
             {messages.sections.map((section) => (
               <section className="privacy-section" id={section.id} key={section.id}>
-                <h2>{section.title}</h2>
+                <h2>
+                  {section.title}
+                  {section.id === "spotify" && <MusicSourceBadge locale={locale} source="spotify" />}
+                </h2>
                 <div className="privacy-section-body">
                   {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                   {section.steps ? (
@@ -206,7 +210,7 @@ export default async function IpodMusicPage({
             rel="author external noopener"
             target="_blank"
           >
-            {DEVELOPER_BRAND}<span aria-hidden="true"> ↗</span>
+            {DEVELOPER_BRAND}
           </a>
           <a className="footer-link" href={downloadHref} rel="external noopener" target="_blank">App Store</a>
         </div>

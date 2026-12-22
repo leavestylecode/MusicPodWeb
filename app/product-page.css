@@ -184,6 +184,20 @@ img.mp-source-icon { object-fit: contain; }
   font-weight: 560;
 }
 
+.mp-spotify-limit {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  color: var(--mp-muted);
+  font-size: .875rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.mp-spotify-limit svg { flex: none; margin-top: 3px; }
+
 .mp-inline-link {
   display: inline-flex;
   align-items: center;
@@ -279,17 +293,36 @@ html[data-theme="dark"] .mp-personalize:has(#finish-white:checked) { --finish-pa
 
 .mp-download small { color: var(--mp-muted); font-size: 13px; line-height: 1.5; }
 
-.product-page .site-footer,
-html[data-theme="dark"] .product-page .site-footer {
-  gap: 15px;
-  padding: 25px 0;
-  border: 0;
-  background: var(--mp-background);
-  box-shadow: none;
+.product-page .site-footer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 24px 36px;
+  padding: 32px 0;
   font-size: 12px;
 }
 
+.product-page .site-footer,
+html[data-theme="dark"] .product-page .site-footer {
+  border: 0;
+  background: var(--mp-background);
+  box-shadow: none;
+}
+
+.mp-footer-brand {
+  display: grid;
+  gap: 16px;
+}
+
 .product-page .footer-brand .brand-icon { box-shadow: none; }
+.mp-ipip-badge img { width: 220px; }
+
+.product-page .footer-meta {
+  flex-direction: row;
+  gap: 10px 20px;
+  text-align: end;
+}
+
+.product-page .footer-meta p { flex-basis: 100%; }
 
 @media (max-width: 760px) {
   .mp-hero { display: flex; flex-direction: column; background: #f1f5fd; }
@@ -322,12 +355,14 @@ html[data-theme="dark"] .product-page .site-footer {
   .mp-source :is(h3, p, a) { grid-column: 2; }
   .mp-source h3 { margin: 0; }
   .mp-source .mp-source-requirement { padding-top: 8px; }
+  .mp-spotify-limit { grid-row: auto; margin: -.5rem 0 0 3.5rem; }
 
   .mp-personalize-grid, .mp-faq { grid-template-columns: 1fr; }
   .mp-personalize .mp-copy { text-align: center; }
   .mp-personalize .mp-description { margin-inline: auto; }
   .mp-personalize-grid > .mp-copy { grid-row: 1; }
-  .product-page .site-footer .footer-meta { justify-content: start; }
+  .product-page .site-footer { grid-template-columns: minmax(0, 1fr); }
+  .product-page .footer-meta { justify-content: flex-start; text-align: start; }
 }
 
 @media (min-width: 32rem) and (max-width: 760px) {
