@@ -365,6 +365,13 @@ test("keeps product and guide SEO consistent across all nine languages", async (
       assert.match(sources, /聆听体验最佳/);
       assert.match(limit, /开发者模式.*尚未获得完整的 API 授权.*暂时无法解除/);
     }
+    const footer = homeHtml.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? "";
+    assert.ok(footer.includes('<a href="https://ipip.fyi/apps/musicpod?ref=badge"><img src="https://ipip.fyi/badge/musicpod.svg" alt="MusicPod on iPip" width="220" height="56"></a>'), home);
+    assert.equal((footer.match(/href="https:\/\/saascity\.io"/g) ?? []).length, 1, home);
+    const saasCity = footer.match(/<a href="https:\/\/saascity\.io" target="_blank" rel="noopener">([\s\S]*?)<\/a>/)?.[1] ?? "";
+    for (const theme of ["light", "dark"]) {
+      assert.ok(saasCity.includes(`src="https://saascity.io/badges/featured-${theme}.svg" alt="Featured on SaaSCity" width="150" height="54"`), home);
+    }
     assert.ok(!homeHtml.includes(`href="${home}/reward"`), home);
     assert.ok(homeHtml.includes(`href="${guide}"`), home);
     assert.deepEqual([...guideHtml.matchAll(/class="privacy-section" id="([^"]+)"/g)].map((match) => match[1]), sectionIds, guide);

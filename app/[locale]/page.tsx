@@ -16,6 +16,13 @@ import { isLocale, localePath } from "../../lib/locales";
 import { DEVELOPER_BRAND, developerHomeUrl } from "../../lib/site";
 import { buildHomeStructuredData, serializeJsonLd } from "../../lib/structured-data";
 
+// Preserve the iPip snippet verbatim and keep both SaaSCity themes in one link.
+const footerBadges = `<a href="https://ipip.fyi/apps/musicpod?ref=badge"><img src="https://ipip.fyi/badge/musicpod.svg" alt="MusicPod on iPip" width="220" height="56"></a>
+<a href="https://saascity.io" target="_blank" rel="noopener">
+  <img class="mp-saascity-light" src="https://saascity.io/badges/featured-light.svg" alt="Featured on SaaSCity" width="150" height="54" />
+  <img class="mp-saascity-dark" src="https://saascity.io/badges/featured-dark.svg" alt="Featured on SaaSCity" width="150" height="54" />
+</a>`;
+
 export default async function MusicPodPage({
   params,
 }: {
@@ -216,20 +223,12 @@ export default async function MusicPodPage({
       <footer className="site-footer mp-container">
         <div className="mp-footer-brand">
           <div className="footer-brand">
-            <BrandIcon size={28} />
+            <BrandIcon size={30} />
             <strong>MusicPod</strong>
           </div>
-          {/* Preserve iPip's embed markup verbatim in the rendered HTML. */}
-          <div
-            className="mp-ipip-badge"
-            dangerouslySetInnerHTML={{
-              __html: '<a href="https://ipip.fyi/apps/musicpod?ref=badge"><img src="https://ipip.fyi/badge/musicpod.svg" alt="MusicPod on iPip" width="220" height="56"></a>',
-            }}
-          />
+          <div className="mp-footer-badges" dangerouslySetInnerHTML={{ __html: footerBadges }} />
         </div>
         <div className="footer-meta">
-          <Link className="footer-link" href={`${home}/ipod-music`}>{guide.pageLabel}</Link>
-          <Link className="footer-link" href={`${home}/privacy`}>{messages.footer.privacy}</Link>
           <p>
             © 2026 MusicPod ·{" "}
             <a
@@ -241,6 +240,8 @@ export default async function MusicPodPage({
               {DEVELOPER_BRAND}
             </a>
           </p>
+          <Link className="footer-link" href={`${home}/ipod-music`}>{guide.pageLabel}</Link>
+          <Link className="footer-link" href={`${home}/privacy`}>{messages.footer.privacy}</Link>
         </div>
       </footer>
     </div>
